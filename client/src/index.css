@@ -1,0 +1,10 @@
+/* client/src/index.css */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* You can add custom styles here if needed */
+body {
+  font-family: 'Inter', sans-serif;
+  @apply bg-gray-100 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-200;
+}

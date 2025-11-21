@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peer2Loan - Community Lending</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fluid-ui.css">
+    <link rel="stylesheet" href="animation.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container navbar-grid">
+                <!-- Left: Logo -->
+                <div class="navbar-left">
+                    <div class="animated-logo-container">
+                        <div class="logo-coin"></div>
+                        <div class="logo-ring"></div>
+                    </div>
+                    <a href="#" class="logo" onclick="app.user ? app.navigate('dashboard') : app.navigate('landing')">
+                        Peer2Loan
+                    </a>
+                </div>
+
+                <!-- Center: Primary Navigation -->
+                <div class="navbar-center">
+                    <a href="#" onclick="app.navigate('dashboard')" id="nav-dashboard" class="nav-item hidden">My
+                        Groups</a>
+                    <a href="#" onclick="app.navigate('create-group')" id="nav-create" class="nav-item hidden">Create
+                        Group</a>
+                </div>
+
+                <!-- Right: Utilities & Actions -->
+                <div class="navbar-right">
+                    <!-- Global Search Trigger -->
+                    <div class="search-bar-container" id="search-bar-container" style="display: none;">
+                        <div class="search-bar">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="global-search-input" class="search-input" placeholder="Search..."
+                                autocomplete="off">
+                            <div class="search-results" id="search-results"></div>
+                        </div>
+                    </div>
+
+                    <div class="nav-actions">
+                        <a href="#" onclick="window.history.back()" id="nav-back" class="icon-btn hidden"
+                            title="Go Back">←</a>
+
+                        <a href="#" onclick="app.openNotificationModal()" id="nav-notifications" class="icon-btn hidden"
+                            title="Notifications">
+                            🔔 <span id="notification-count" class="badge badge-danger"
+                                style="display:none; font-size: 0.6em; top: -5px; right: -5px;">0</span>
+                        </a>
+
+                        <button id="theme-toggle" class="icon-btn" onclick="app.toggleTheme()"
+                            aria-label="Toggle theme">
+                            🌙
+                        </button>
+
+                        <div class="user-menu">
+                            <a href="#" onclick="app.logout()" id="nav-logout"
+                                class="btn btn-sm btn-secondary hidden">Logout</a>
+                            <a href="#" onclick="app.navigate('login')" id="nav-login"
+                                class="btn btn-sm btn-primary">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Breadcrumb Container -->
+        <div class="container" id="breadcrumb-container"></div>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="container">
+            <!-- Views will be injected here -->
+        </main>
+
+        <!-- Notifications -->
+        <div id="notification-area"></div>
+
+        <!-- Modals -->
+        <div id="modal-container"></div>
+
+        <!-- Side Panel -->
+        <div id="side-panel-overlay" class="side-panel-overlay"></div>
+        <div id="side-panel" class="side-panel"></div>
+
+        <!-- Drawer -->
+        <div id="drawer" class="drawer"></div>
+    </div>
+
+    <!-- Advanced Navigation Components -->
+    <script src="components/Navigation.js"></script>
+    <script src="components/Wizard.js"></script>
+    <script src="components/Search.js"></script>
+    <script src="components/Skeleton.js"></script>
+    <script src="components/Background.js"></script>
+
+    <!-- Data Visualization -->
+    <script src="components/Charts.js"></script>
+
+    <!-- Existing Components -->
+    <script src="components/Dashboard.js"></script>
+    <script src="components/GroupInfo.js"></script>
+    <script src="components/MemberManagement.js"></script>
+    <script src="components/Payouts.js"></script>
+    <script src="components/Penalties.js"></script>
+    <script src="components/Ledger.js"></script>
+    <script src="components/Disputes.js"></script>
+    <script src="components/AuditLogs.js"></script>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+
+    <!-- Initialize app with theme support -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            app.initTheme();  // Initialize theme first
+            app.init();       // Then initialize app
+        });
+    </script>
+</body>
+
+</html>

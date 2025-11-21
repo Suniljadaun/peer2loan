@@ -1,0 +1,294 @@
+/* ============================================
+   HERO ANIMATION SYSTEM
+   ============================================ */
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-2xl);
+    min-height: 80vh;
+    padding: var(--space-2xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: var(--space-lg);
+    background: linear-gradient(135deg, hsl(var(--color-gold)), hsl(var(--color-gold-light)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 30px rgba(184, 152, 110, 0.2);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--theme-text-secondary);
+    margin-bottom: var(--space-xl);
+    max-width: 500px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: var(--space-md);
+}
+
+.hero-animation-container {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.orbit-system {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    transform-style: preserve-3d;
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Central Pot */
+.central-pot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, hsl(var(--color-gold-light)), hsl(var(--color-gold)));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 0 50px rgba(184, 152, 110, 0.4),
+        inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    animation: pulse-glow 3s infinite ease-in-out;
+}
+
+.pot-icon {
+    font-size: 3rem;
+    animation: bounce-gentle 2s infinite ease-in-out;
+}
+
+/* Orbit Rings */
+.orbit-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(184, 152, 110, 0.2);
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(184, 152, 110, 0.05);
+}
+
+.ring-1 {
+    width: 300px;
+    height: 300px;
+    border-style: dashed;
+    animation: spin-slow 20s linear infinite;
+}
+
+.ring-2 {
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(184, 152, 110, 0.1);
+    animation: spin-reverse 30s linear infinite;
+}
+
+/* User Nodes */
+.user-node {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: var(--theme-bg);
+    border: 2px solid hsl(var(--color-gold));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+}
+
+/* Positioning nodes on the ring (approximate circle) */
+.node-1 {
+    top: 15%;
+    left: 50%;
+    animation: orbit-1 15s linear infinite;
+}
+
+.node-2 {
+    top: 40%;
+    left: 85%;
+    animation: orbit-2 15s linear infinite;
+}
+
+.node-3 {
+    top: 80%;
+    left: 70%;
+    animation: orbit-3 15s linear infinite;
+}
+
+.node-4 {
+    top: 80%;
+    left: 30%;
+    animation: orbit-4 15s linear infinite;
+}
+
+.node-5 {
+    top: 40%;
+    left: 15%;
+    animation: orbit-5 15s linear infinite;
+}
+
+/* Currency Particles */
+.currency-particle {
+    position: absolute;
+    color: hsl(var(--color-gold));
+    font-weight: bold;
+    font-size: 1.2rem;
+    opacity: 0;
+    z-index: 8;
+}
+
+.p-1 {
+    animation: flow-to-center 3s ease-in-out infinite;
+    top: 20%;
+    left: 50%;
+}
+
+.p-2 {
+    animation: flow-to-center 3s ease-in-out infinite 1s;
+    top: 70%;
+    left: 80%;
+}
+
+.p-3 {
+    animation: flow-to-center 3s ease-in-out infinite 2s;
+    top: 70%;
+    left: 20%;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 50px rgba(184, 152, 110, 0.4);
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        box-shadow: 0 0 80px rgba(184, 152, 110, 0.6);
+        transform: translate(-50%, -50%) scale(1.05);
+    }
+}
+
+@keyframes bounce-gentle {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes spin-slow {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes spin-reverse {
+    from {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+}
+
+@keyframes flow-to-center {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(var(--tx), var(--ty)) scale(0.5);
+    }
+
+    100% {
+        transform: translate(0, 0);
+        opacity: 0;
+        top: 50%;
+        left: 50%;
+    }
+
+    /* Move to center */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: var(--space-xl);
+    }
+
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-animation-container {
+        order: 2;
+        height: 400px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .orbit-system {
+        transform: scale(0.7);
+    }
+}

@@ -1,0 +1,210 @@
+/* Fluid UI Enhancements - More flowing, less boxy */
+
+:root {
+    /* High Contrast Colors - Light Mode */
+    --fluid-body-bg: #f0f2f5;
+    /* Darker than pure white for contrast */
+    --fluid-card-bg: #ffffff;
+    --fluid-card-border: transparent;
+}
+
+[data-theme="dark"] {
+    /* High Contrast Colors - Dark Mode */
+    --fluid-body-bg: #0f1115;
+    /* Deep black-blue */
+    --fluid-card-bg: #1a1d24;
+    /* Lighter gray-blue for cards */
+    --fluid-card-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background-color: var(--fluid-body-bg) !important;
+}
+
+/* Remove harsh borders from cards, add subtle shadows */
+.card {
+    background: var(--fluid-card-bg) !important;
+    border: var(--fluid-card-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Smooth gradient backgrounds for containers */
+.dashboard-hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    color: white;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+    margin-bottom: 2rem;
+}
+
+/* Glassmorphism effect for stats */
+.stat-glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+/* Floating action toolbar */
+.action-toolbar {
+    background: var(--fluid-card-bg);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+/* Admin Tools Section */
+.admin-tools-section {
+    background: linear-gradient(135deg, rgba(240, 147, 251, 0.1) 0%, rgba(245, 87, 108, 0.1) 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(240, 147, 251, 0.2);
+}
+
+[data-theme="dark"] .admin-tools-section {
+    background: linear-gradient(135deg, rgba(240, 147, 251, 0.05) 0%, rgba(245, 87, 108, 0.05) 100%);
+    border: 1px solid rgba(240, 147, 251, 0.1);
+}
+
+/* Smooth button styles */
+.btn {
+    border-radius: 10px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Cycle cards with subtle hover */
+.cycle-card {
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.cycle-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cycle-card.active {
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-left-color: #667eea;
+}
+
+.cycle-card.completed {
+    opacity: 0.7;
+}
+
+/* Remove container constraints for full-width sections */
+.full-width-section {
+    margin-left: -1rem;
+    margin-right: -1rem;
+    padding: 2rem 1rem;
+}
+
+/* Subtle dividers instead of harsh lines */
+.subtle-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+    margin: 2rem 0;
+}
+
+/* Table improvements - cleaner look */
+table {
+    border-collapse: separate !important;
+    border-spacing: 0 0.5rem !important;
+}
+
+table tr {
+    background: var(--fluid-card-bg);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+table tr:hover {
+    background: #f8f9fa;
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Badge improvements */
+.badge {
+    border-radius: 20px !important;
+    padding: 0.35rem 0.75rem !important;
+    font-weight: 500 !important;
+    font-size: 0.75rem !important;
+}
+
+/* Smooth animations */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: slideInUp 0.4s ease-out;
+}
+
+/* Improved form controls */
+input,
+select,
+textarea {
+    border-radius: 10px !important;
+    border: 1.5px solid #e0e0e0 !important;
+    transition: all 0.2s ease !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+    outline: none !important;
+}
+
+/* Alert improvements */
+.alert {
+    border-radius: 12px !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+    .card {
+        border-radius: 12px !important;
+    }
+
+    .action-toolbar {
+        padding: 1rem;
+    }
+}
